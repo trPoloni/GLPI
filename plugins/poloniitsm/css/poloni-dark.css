@@ -1,0 +1,155 @@
+/* POLONI DARK GLOBAL V3 — conserva fundos semanticos dos cards. */
+:root[data-poloni-dark="1"] {
+  color-scheme: dark;
+  --tblr-body-bg:#151c27; --tblr-body-color:#e7edf5; --tblr-bg-surface:#242f3e;
+  --tblr-bg-surface-secondary:#1c2633; --tblr-border-color:#3b4a60;
+  --tblr-muted:#b5bfce; --tblr-card-bg:#242f3e; --tblr-primary:#58b6e6;
+  --tblr-bg-surface-tertiary:#1b2532; --tblr-secondary:#aebccc;
+  --tblr-secondary-fg:#151c27; --tblr-link-color:#9dddff;
+  --tblr-table-bg:#242f3e; --tblr-table-color:#e7edf5;
+  --tblr-table-border-color:#3b4a60; --tblr-table-striped-bg:#2b3849;
+  --tblr-bg-surface-dark:#111824;
+  --bs-body-bg:#151c27; --bs-body-color:#e7edf5;
+  --bs-border-color:#3b4a60; --bs-secondary-color:#b5bfce;
+}
+:root[data-poloni-dark="1"] :is(body,.page,.page-wrapper,.page-body,.content,main,.layout,.main-content,.page-content,.content-wrapper,.wrapper) { background-color:#151c27!important; color:#e7edf5!important; }
+:root[data-poloni-dark="1"] :is(header,.navbar,.topbar,.page-header,.main-header,.sidebar,.main-sidebar,.offcanvas,.dropdown-menu,.popover,.modal-content,.toast,.alert,.accordion-item,.card-header,.card-footer,.list-group-item,.tab-content,.panel,.table-responsive,.ts-dropdown,.select2-dropdown,.select2-results,.select2-selection,.input-group-text,.form-control,.form-select,.ts-control,.choices__inner,.flatpickr-calendar,.fc-theme-standard td,.fc-theme-standard th,.dataTables_wrapper,.search-container) { background-color:#242f3e!important; color:#e7edf5!important; border-color:#3b4a60!important; }
+:root[data-poloni-dark="1"] :is(.table,table,.table-striped) { --tblr-table-bg:#242f3e;--tblr-table-color:#e7edf5;--tblr-table-striped-bg:#2b3849;--tblr-table-border-color:#3b4a60; color:#e7edf5!important; border-color:#3b4a60!important; }
+:root[data-poloni-dark="1"] :is(.table tbody tr,table tbody tr,.table thead tr,table thead tr,.table tbody td,.table thead th,table tbody td,table thead th) { background-color:#242f3e; color:#e7edf5; border-color:#3b4a60; }
+:root[data-poloni-dark="1"] :is(.table tbody tr:hover,table tbody tr:hover,.dropdown-item:hover,.list-group-item:hover) { background-color:#314052!important; }
+:root[data-poloni-dark="1"] :is(input:not([type="checkbox"]):not([type="radio"]),textarea,select,.form-control,.form-select,.select2-search__field,.ts-input) { background-color:#1b2532!important; color:#f4f7fb!important; border-color:#495b72!important; }
+:root[data-poloni-dark="1"] :is(input,textarea)::placeholder { color:#afbdcd!important; opacity:1; }
+:root[data-poloni-dark="1"] :is(.text-muted,.text-secondary,small,.form-text,.text-body-secondary,.text-dark,.text-black-50) { color:#b6c3d2!important; }
+:root[data-poloni-dark="1"] :is(.bg-white,.bg-light,.bg-body,.bg-body-secondary,.bg-body-tertiary,.bg-gray-100):not(.dashboard *) { background-color:#242f3e!important; color:#e7edf5!important; }
+:root[data-poloni-dark="1"] :is(.border,.border-bottom,.border-top,.border-start,.border-end,.modal-header,.modal-footer,.table-bordered) { border-color:#3b4a60!important; }
+:root[data-poloni-dark="1"] :is(.nav-link,.dropdown-item,.card-title,.modal-title,.breadcrumb-item,.page-title,a:not(.btn)) { color:#abdfff; }
+:root[data-poloni-dark="1"] :is(h1,h2,h3,h4,h5,h6,label,th,td) { color:inherit; }
+:root[data-poloni-dark="1"] :is(.btn-outline-secondary,.btn-light) { background:#263446!important; color:#e7edf5!important; border-color:#53667f!important; }
+:root[data-poloni-dark="1"] .btn-primary { background-color:#186f92; border-color:#2185ad; color:#fff; }
+:root[data-poloni-dark="1"] :is(.nav-tabs,.nav-tabs .nav-link,.accordion-button,.pagination .page-link) { background:#242f3e!important; color:#e7edf5!important; border-color:#3b4a60!important; }
+:root[data-poloni-dark="1"] :is(.nav-tabs .nav-link.active,.accordion-button:not(.collapsed),.pagination .active .page-link) { background:#33455a!important; color:#fff!important; }
+:root[data-poloni-dark="1"] :is(.modal-backdrop,.offcanvas-backdrop) { background:#000!important; }
+:root[data-poloni-dark="1"] :is(.badge.bg-light,.badge.text-bg-light) { color:#edf4fb!important; background:#344659!important; }
+:root[data-poloni-dark="1"] :is(a,button,input,select,textarea):focus-visible { outline:2px solid #84d7ff;outline-offset:2px; }
+/* botão junto à pesquisa da barra global, antes das informações do usuário */
+#poloni-theme-toggle { flex:0 0 auto; display:inline-flex;align-items:center;justify-content:center;gap:5px;margin:0 8px;padding:6px 9px;border:1px solid #b6c1ce;border-radius:7px;background:transparent;color:inherit;white-space:nowrap;cursor:pointer;font:inherit;font-size:12px;line-height:1.4;z-index:2; }
+#poloni-theme-toggle:hover { background:rgba(100,145,178,.14); }
+#poloni-theme-toggle:focus-visible { outline:2px solid #58b7ec;outline-offset:2px; }
+:root[data-poloni-dark="1"] #poloni-theme-toggle { color:#e8f1fb;background:#27384a;border-color:#668099; }
+@media (max-width:740px) { #poloni-theme-toggle .poloni-theme-label {display:none;} #poloni-theme-toggle {margin:0 4px;padding:6px;} }
+
+/* v3: cards comuns escuros, sem apagar os cards do dashboard ou cores de status. */
+:root[data-poloni-dark="1"] .card:not([class*="bg-"]):not([style*="background"]):not(:is(.dashboard *, .dashboard-container *, .grid-stack *, [id*="dashboard"] *, [class*="dashboard"] *)) {
+  background-color:#242f3e!important;color:#e7edf5!important;border-color:#3b4a60!important;
+}
+/* Nao sobrescrever .bg-success, .bg-warning, .bg-danger ou cores inline. */
+/* Posicao compacta: encaixa ao lado da pesquisa dentro da mesma linha. */
+.poloni-theme-search-anchor { position:relative!important;margin-right:42px!important; }
+#poloni-theme-toggle { position:absolute!important;left:calc(100% + 6px)!important;top:50%!important;transform:translateY(-50%)!important;margin:0!important;padding:6px 7px!important;height:30px!important;width:32px!important;min-width:32px!important;white-space:nowrap!important;z-index:30!important;border-radius:7px!important; }
+#poloni-theme-toggle .poloni-theme-label {display:none!important;}
+#poloni-theme-toggle .poloni-theme-glyph {font-size:17px;line-height:1;}
+@media (max-width:640px) {.poloni-theme-search-anchor{margin-right:36px!important} #poloni-theme-toggle{left:calc(100% + 3px)!important}}
+
+/* POLONI V4 GRID PATCH START */
+/* POLONI – V4 Grid contrast patch, GLPI 12.
+   Scoped to the user's dark mode; do not repaint dashboard KPI cards. */
+html[data-poloni-dark="1"] {
+  --poloni-grid-bg: #222e3d;
+  --poloni-grid-alt: #29394b;
+  --poloni-grid-hover: #38506a;
+  --poloni-grid-border: #42566c;
+  --poloni-grid-text: #e8f0fa;
+  --poloni-grid-link: #9bdbff;
+  --poloni-grid-muted: #c2cedd;
+  --bs-table-color: var(--poloni-grid-text);
+  --bs-table-bg: var(--poloni-grid-bg);
+  --bs-table-border-color: var(--poloni-grid-border);
+  --bs-table-striped-bg: var(--poloni-grid-alt);
+  --bs-table-striped-color: var(--poloni-grid-text);
+  --bs-table-hover-bg: var(--poloni-grid-hover);
+  --bs-table-hover-color: #fff;
+  --tblr-table-bg: var(--poloni-grid-bg);
+  --tblr-table-color: var(--poloni-grid-text);
+  --tblr-table-striped-bg: var(--poloni-grid-alt);
+  --tblr-table-border-color: var(--poloni-grid-border);
+}
+/* GLPI search grids, Bootstrap/Tabler tables, legacy tables. */
+html[data-poloni-dark="1"] :is(
+  .table, .search-results table, .table-responsive table,
+  .dataTables_wrapper table, table.tab_cadre_fixe, table.tab_cadre,
+  table.tab_cadre_central, table.tab_bg_1
+) {
+  --bs-table-bg: var(--poloni-grid-bg) !important;
+  --bs-table-color: var(--poloni-grid-text) !important;
+  --bs-table-striped-bg: var(--poloni-grid-alt) !important;
+  --bs-table-striped-color: var(--poloni-grid-text) !important;
+  --bs-table-hover-bg: var(--poloni-grid-hover) !important;
+  --bs-table-hover-color: #fff !important;
+  --bs-table-bg-type: transparent;
+  --bs-table-bg-state: transparent;
+  --tblr-table-bg: var(--poloni-grid-bg) !important;
+  --tblr-table-color: var(--poloni-grid-text) !important;
+  background-color:var(--poloni-grid-bg) !important;
+  color: var(--poloni-grid-text) !important;
+}
+html[data-poloni-dark="1"] :is(
+  .table, .search-results table, .table-responsive table,
+  .dataTables_wrapper table, table.tab_cadre_fixe, table.tab_cadre,
+  table.tab_cadre_central, table.tab_bg_1
+) > :is(tbody,thead,tfoot) > tr > :is(td,th) {
+  background:var(--poloni-grid-bg) !important;
+  background-color:var(--poloni-grid-bg) !important;
+  color:var(--poloni-grid-text) !important;
+  border-color:var(--poloni-grid-border) !important;
+  box-shadow:none !important;
+}
+/* Alternate rows, including .table-striped and GLPI legacy row styles. */
+html[data-poloni-dark="1"] :is(
+  .table, .search-results table, .table-responsive table,
+  .dataTables_wrapper table, table.tab_cadre_fixe, table.tab_cadre,
+  table.tab_cadre_central, table.tab_bg_1
+) > tbody > tr:nth-child(even) > :is(td,th),
+html[data-poloni-dark="1"] :is(
+  .table, .search-results table, .table-responsive table,
+  .dataTables_wrapper table, table.tab_cadre_fixe, table.tab_cadre,
+  table.tab_cadre_central, table.tab_bg_1
+) > tbody > tr:is(.tab_bg_2,.even) > :is(td,th) {
+  background:var(--poloni-grid-alt) !important;
+  background-color:var(--poloni-grid-alt) !important;
+  color:var(--poloni-grid-text) !important;
+  box-shadow:none !important;
+}
+html[data-poloni-dark="1"] :is(
+  .table, .search-results table, .table-responsive table,
+  .dataTables_wrapper table, table.tab_cadre_fixe, table.tab_cadre,
+  table.tab_cadre_central, table.tab_bg_1
+) > tbody > tr:hover > :is(td,th) {
+  background:var(--poloni-grid-hover) !important;
+  color:#fff !important;
+}
+html[data-poloni-dark="1"] :is(.table,.search-results table,.table-responsive table,.dataTables_wrapper table,table.tab_cadre_fixe,table.tab_cadre) :is(td,th) a:not(.btn) {
+  color:var(--poloni-grid-link) !important;
+  opacity:1 !important;
+  text-decoration-color:rgba(155,219,255,.5);
+}
+html[data-poloni-dark="1"] :is(.table,.search-results table,.table-responsive table,.dataTables_wrapper table,table.tab_cadre_fixe,table.tab_cadre) :is(td,th) :is(.text-muted,.text-secondary,.small,small) {
+  color:var(--poloni-grid-muted) !important;
+  opacity:1 !important;
+}
+html[data-poloni-dark="1"] :is(.table,.search-results table,.table-responsive table,.dataTables_wrapper table) thead > tr > th {
+  background-color:#192634 !important;
+  color:#f2f6fb !important;
+  font-weight:600;
+}
+/* Preserve recognizable semantic badges, priorities, statuses, and highlighted cells. */
+html[data-poloni-dark="1"] :is(.table,.search-results table,.table-responsive table,.dataTables_wrapper table) :is(.badge,[class*="text-bg-"],[class*="bg-success"],[class*="bg-warning"],[class*="bg-danger"],[class*="bg-info"],[class*="bg-primary"]) {
+  /* No background override: GLPI's semantic colors remain authoritative. */
+  opacity:1;
+}
+/* Links in table cells may be wrapped in spans with washed-out legacy text colors. */
+html[data-poloni-dark="1"] :is(.table,.search-results table,.table-responsive table,.dataTables_wrapper table) :is(td,th) > span:not([class*="badge"]):not([class*="status"]) {
+  color:inherit;
+}
+/* Generic backgrounds for non-grid reports should not influence dashboard KPIs. */
+
+/* POLONI V4 GRID PATCH END */

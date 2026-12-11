@@ -1,0 +1,25 @@
+/* POLONI_STATUS_NATIVOS_V82
+   Apresentacao visual dos seis status nativos GLPI.
+   Nao altera semantica, ciclos de vida, API ou valores em banco. */
+
+/* Cada icone do GLPI usa .itilstatus e a chave do estado. */
+i.itilstatus.new,
+.itilstatus.new { color: #249653 !important; }
+
+i.itilstatus.assigned, i.itilstatus.planned,
+.itilstatus.assigned, .itilstatus.planned { color: #F4C542 !important; }
+
+i.itilstatus.waiting,
+.itilstatus.waiting { color: #8546B8 !important; }
+
+i.itilstatus.solved,
+.itilstatus.solved { color: #2878CD !important; }
+
+i.itilstatus.closed,
+.itilstatus.closed { color: #202329 !important; }
+
+/* Preserva contraste do estado fechado em temas escuros. */
+[data-bs-theme="dark"] i.itilstatus.closed,
+[data-bs-theme="dark"] .itilstatus.closed,
+.theme-dark i.itilstatus.closed,
+.theme-dark .itilstatus.closed { color: #E5E7EB !important; }
