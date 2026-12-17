@@ -11,8 +11,8 @@ function plugin_version_polonientra(): array
 function plugin_init_polonientra(): void
 {
     global $PLUGIN_HOOKS;
-    $PLUGIN_HOOKS['add_javascript']['polonientra'][] = 'js/portal.js';
-    $PLUGIN_HOOKS['add_javascript_anonymous_page']['polonientra'] = 'js/portal.js';
+    $PLUGIN_HOOKS['add_javascript']['polonientra'][] = 'js/portal-v2.js';
+    $PLUGIN_HOOKS['add_javascript_anonymous_page']['polonientra'] = 'js/portal-v2.js';
     $PLUGIN_HOOKS['display_login']['polonientra'] = 'plugin_polonientra_login';
     if (Session::haveRight('config',UPDATE) && Session::haveRight('user',CREATE)
         && Session::haveRight('profile',UPDATE)) {

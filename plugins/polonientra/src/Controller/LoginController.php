@@ -21,7 +21,7 @@ final class LoginController extends AbstractController
             '<title>GLPI • Portal Poloni</title><main><h2>Acesso ao GLPI</h2>'.
             '<p>Não foi possível entrar com sua conta Microsoft. Reabra o aplicativo pelo portal. '.
             'Se o problema persistir, solicite à TI a sincronização da conta.</p></main>'.
-            '<script src="/plugins/polonientra/js/portal.js"></script></html>',403,self::HEADERS);
+            '<script src="/plugins/polonientra/js/portal-v2.js"></script></html>',403,self::HEADERS);
         $header = (string)$request->headers->get('X-Poloni-Sso','');
         $file = GLPI_CONFIG_DIR.'/polonientra-portal.key';
         if (!is_readable($file) || !preg_match('/^([a-f0-9-]{36})\.(\d{10})\.(pg_[a-f0-9]{24}_)\.([a-f0-9]{64})$/D',$header,$m)

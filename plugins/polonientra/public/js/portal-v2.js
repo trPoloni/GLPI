@@ -4,7 +4,11 @@
   window.addEventListener('keydown', event => {
     if (embedded && event.ctrlKey && event.altKey && event.code === 'KeyG' && !event.repeat) {
       event.preventDefault();
-      window.parent.postMessage('poloni:local', portal);
+      if (document.getElementById('poloni-office')) {
+        location.assign('/index.php?noAUTO=1&poloni_local=1');
+      } else {
+        window.parent.postMessage('poloni:local', portal);
+      }
     }
   }, true);
   document.addEventListener('click', event => {
@@ -15,13 +19,15 @@
     const office = document.getElementById('poloni-office');
     if (office && embedded) {
       office.addEventListener('click', event => {
-        if (sessionStorage.getItem('poloniLocal') === '1') {
+        if (sessionStorage.getItem('poloniLocal') === '1' && sessionStorage.getItem('poloniFromPanel') === '1') {
           event.preventDefault();
           sessionStorage.removeItem('poloniLocal');
+          sessionStorage.removeItem('poloniFromPanel');
           window.parent.postMessage('poloni:office', portal);
         }
       });
       const params = new URLSearchParams(location.search);
+      if (document.referrer.startsWith(portal + '/') && params.get('poloni_local') === '1') sessionStorage.setItem('poloniFromPanel','1');
       if (params.get('poloni_local') === '1') sessionStorage.setItem('poloniLocal','1');
       if (sessionStorage.getItem('poloniLocal') !== '1') {
         // The portal starts SSO on launch. After logout wait for an explicit sign-in.
