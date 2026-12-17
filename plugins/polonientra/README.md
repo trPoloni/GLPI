@@ -7,3 +7,7 @@ Em Configuração → Plugins → Poloni Microsoft 365, abra a configuração ou
 Execute ops/polonientra-directory.sh no host a cada 10 minutos. A consulta ao Graph ocorre no serviço da intranet com a integração já instalada. Apenas membros ativos do domínio corporativo são listados. O catálogo é privado e expira para importação em 30 minutos. A atualização não desativa contas nem encerra sessões existentes. Remova a autorização no GLPI em desligamentos.
 
 Para reverter, desative o plugin pelo GLPI, remova a tarefa de atualização e revogue apenas a credencial e o retorno Web deste plugin no Entra.
+
+## Contas locais vinculadas
+
+O arquivo privado polonientra-links.json em GLPI_CONFIG_DIR associa o identificador de objeto do Entra ao id numérico, login local e email principal do GLPI. Configure apenas após conferir a identidade no tenant. Cada entrada usa os campos id, login e email. Para desfazer o vínculo, remova a entrada correspondente. A senha local e as autorizações permanecem inalteradas. A troca do login ou do e-mail principal exige nova conferência.

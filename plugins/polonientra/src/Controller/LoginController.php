@@ -29,7 +29,7 @@ final class LoginController extends AbstractController
         $verifier = bin2hex(random_bytes(48));
         $_SESSION['polonientra_flow'] = [$state,$verifier,time()+600];
         return new RedirectResponse(self::BASE.'authorize?'.http_build_query(self::PARAMS+[
-            'response_type'=>'code','state'=>$state,'code_challenge_method'=>'S256',
+            'prompt'=>'select_account','response_type'=>'code','state'=>$state,'code_challenge_method'=>'S256',
             'code_challenge'=>rtrim(strtr(base64_encode(hash('sha256',$verifier,true)),'+/','-_'),'='),
         ]),302,self::HEADERS);
     }
@@ -78,8 +78,7 @@ final class LoginController extends AbstractController
             {
                 $this->setAuthType(self::EXTERNAL);
                 $this->extauth = 1;
-                $this->user_present = $this->user->getFromDBByCrit(['name'=>$login_name,
-                    'authtype'=>self::EXTERNAL,'auths_id'=>Directory::SOURCE,'is_active'=>1,'is_deleted'=>0]);
+                $this->user_present = Directory::resolveUser($this->user,$login_name);
                 return $this->auth_succeded = $this->user_present;
             }
             public function applyValidatedLogin(): bool

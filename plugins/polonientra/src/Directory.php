@@ -27,4 +27,30 @@ final class Directory
         }
         return $users;
     }
+
+    // Only accept the object ID returned by Graph /me after the code exchange.
+    public static function resolveUser(\User $user, string $oid): bool
+    {
+        if (!preg_match('/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/D', $oid)) {
+            return false;
+        }
+        $file = GLPI_CONFIG_DIR . '/polonientra-links.json';
+        $links = is_readable($file) ? json_decode(file_get_contents($file),true,5) : [];
+        if (!is_array($links)) {
+            return false;
+        }
+        $active = ['is_active'=>1,'is_deleted'=>0];
+        if (!array_key_exists($oid,$links)) {
+            return $user->getFromDBByCrit($active + ['name'=>$oid,
+                'authtype'=>\Auth::EXTERNAL,'auths_id'=>self::SOURCE]);
+        }
+        $link = $links[$oid];
+        if (empty($link['id']) || empty($link['login']) || empty($link['email'])
+            || countElementsInTable('glpi_users',['name'=>$oid])) {
+            return false;
+        }
+        return $user->getFromDBByCrit($active + ['id'=>(int)$link['id'],'name'=>$link['login'],
+            'authtype'=>\Auth::DB_GLPI,'auths_id'=>0])
+            && strtolower((string)$user->getDefaultEmail()) === $link['email'];
+    }
 }
