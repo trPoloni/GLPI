@@ -28,16 +28,28 @@ final class ImportController extends AbstractController
         try {
             $auth = Directory::SOURCE;
             $users = Directory::members();
+            $remaining = [];
+            $created = $processed = 0;
             if ($request->isMethod('POST')) {
                 $pending = $_SESSION['polonientra_pending'] ?? [];
                 unset($_SESSION['polonientra_pending']);
-                $ids = $request->request->all('ids');
+                $batch = $request->request->getString('sync') === 'all';
+                $queue = $batch ? array_keys($pending['hashes'] ?? []) : $request->request->all('ids');
+                $ids = $batch ? array_slice($queue,0,20) : $queue;
+                if ($batch) {
+                    $remaining = array_slice($pending['hashes'] ?? [],20,null,true);
+                    $created = $pending['created'] ?? 0;
+                    $processed = $pending['processed'] ?? 0;
+                }
+                if (($batch && !$ids) && isset($pending['hashes']) && !$pending['hashes']) {
+                    return $this->page($html.'<p>Nenhuma conta nova disponível. <a href="">Voltar</a></p>');
+                }
                 if (!$ids || count($ids)>50 || ($pending['entity'] ?? null)!==$entity
                     || ($pending['expires'] ?? 0)<time() || ($pending['auth'] ?? null)!==$auth
                     || !hash_equals($pending['nonce'] ?? '', $request->request->getString('nonce'))) {
                     throw new RuntimeException();
                 }
-                $created = 0;
+                $processed += count($ids);
                 foreach ($ids as $id) {
                     if (isset($users[$id], $pending['hashes'][$id])
                         && hash('sha256',serialize($users[$id]))===$pending['hashes'][$id]
@@ -45,14 +57,25 @@ final class ImportController extends AbstractController
                         ++$created;
                     }
                 }
-                $html .= '<p>Importados: '.$created.'. Ignorados ou com conflito: '.(count($ids)-$created).'.</p>';
+                $html .= '<p>Importados: '.$created.'. Ignorados ou com conflito: '.($processed-$created).'.</p>';
             }
             $nonce = bin2hex(random_bytes(24));
+            if ($remaining) {
+                $_SESSION['polonientra_pending'] = compact('entity','auth','nonce','created','processed')
+                    + ['expires'=>time()+600,'hashes'=>$remaining];
+                $html .= '<p>Sincronizando Microsoft 365. Restam '.count($remaining).' contas. Mantenha esta tela aberta.</p>'.
+                    '<form id="poloni-next" method="post"><input type="hidden" name="_glpi_csrf_token" value="'.Session::getNewCSRFToken().'">'.
+                    '<input type="hidden" name="nonce" value="'.$nonce.'"><input type="hidden" name="sync" value="all">'.
+                    '<button class="btn btn-primary">Continuar sincronização</button></form>';
+                return $this->page($html);
+            }
             $hashes = [];
             $html .= '<p>Entidade ativa: '.htmlescape(\Dropdown::getDropdownName('glpi_entities',$entity)).
-                '. Novas contas recebem Self-Service somente nesta entidade. Selecione até 50 pessoas.</p>'.
+                '. Novas contas recebem Self-Service somente nesta entidade. Selecione até 50 pessoas ou sincronize todas as novas contas. Perfis existentes serão preservados.</p>'.
                 '<form method="post"><input type="hidden" name="_glpi_csrf_token" value="'.Session::getNewCSRFToken().'">'.
-                '<input type="hidden" name="nonce" value="'.$nonce.'"><table class="table"><thead><tr><th>Importar</th><th>Conta</th><th>Nome</th></tr></thead><tbody>';
+                '<input type="hidden" name="nonce" value="'.$nonce.'">'.
+                '<button id="poloni-all" class="btn btn-primary mb-3" name="sync" value="all" data-confirm="Importar todas as novas contas com Self-Service na entidade ativa?">Sincronizar todos do Microsoft 365</button>'.
+                '<p>Diretório consultado em '.date('d/m/Y H:i',filemtime(GLPI_CONFIG_DIR.'/polonientra-users.json')).'. Atualização a cada 10 minutos.</p><table class="table"><thead><tr><th>Importar</th><th>Conta</th><th>Nome</th></tr></thead><tbody>';
             foreach ($users as $id=>$person) {
                 $available = !$this->exists($person);
                 if ($available) {
@@ -66,6 +89,11 @@ final class ImportController extends AbstractController
         } catch (Throwable $e) {
             $html .= '<p>Não foi possível concluir. Atualize a lista e confira a configuração da sincronização da intranet.</p>';
         }
+        return $this->page($html);
+    }
+
+    private function page(string $html): Response
+    {
         ob_start();
         \Html::header('Microsoft 365', '', 'config', 'plugin');
         echo $html.'</main>';

@@ -10,66 +10,36 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class LoginController extends AbstractController
 {
-    private const BASE = 'https://login.microsoftonline.com/aff099d6-aacb-49e7-9ba5-dd498a1d6fe2/oauth2/v2.0/';
-    private const PARAMS = [
-        'client_id'=>'0d4bfa7e-38eb-4c6d-86c4-f6f22111e17d',
-        'redirect_uri'=>'https://glpi.intranet.trpoloni.com.br/plugins/polonientra/front/callback',
-        'scope'=>'https://graph.microsoft.com/User.Read',
-    ];
     private const HEADERS = ['Cache-Control'=>'no-store','Referrer-Policy'=>'no-referrer'];
 
     #[SecurityStrategy(Firewall::STRATEGY_NO_CHECK)]
     #[Route('front/login', name:'polonientra_start', methods:['GET'])]
-    public function start(): Response
+    public function start(Request $request): Response
     {
+        $failed = new Response('<!DOCTYPE html><html lang="pt-BR"><meta charset="utf-8">'.
+            '<meta name="viewport" content="width=device-width,initial-scale=1">'.
+            '<title>GLPI • Portal Poloni</title><main><h2>Acesso ao GLPI</h2>'.
+            '<p>Não foi possível entrar com sua conta Microsoft. Reabra o aplicativo pelo portal. '.
+            'Se o problema persistir, solicite à TI a sincronização da conta.</p></main>'.
+            '<script src="/plugins/polonientra/js/portal.js"></script></html>',403,self::HEADERS);
+        $header = (string)$request->headers->get('X-Poloni-Sso','');
+        $file = GLPI_CONFIG_DIR.'/polonientra-portal.key';
+        if (!is_readable($file) || !preg_match('/^([a-f0-9-]{36})\.(\d{10})\.(pg_[a-f0-9]{24}_)\.([a-f0-9]{64})$/D',$header,$m)
+            || abs(time()-(int)$m[2])>30) {
+            return $failed;
+        }
+        $key = trim(file_get_contents($file));
+        $payload = $m[1].'.'.$m[2].'.'.$m[3];
+        if (strlen($key)!==64 || !hash_equals(hash_hmac('sha256',$payload,$key),$m[4])) {
+            return $failed;
+        }
+        $oid = $m[1];
         if (\Session::getLoginUserID()) {
-            return new RedirectResponse('/');
+            $user = new \User();
+            return Directory::resolveUser($user,$oid) && (int)$user->getID()===(int)\Session::getLoginUserID()
+                ? new RedirectResponse('/',303,self::HEADERS) : $failed;
         }
-        $state = bin2hex(random_bytes(32));
-        $verifier = bin2hex(random_bytes(48));
-        $_SESSION['polonientra_flow'] = [$state,$verifier,time()+600];
-        return new RedirectResponse(self::BASE.'authorize?'.http_build_query(self::PARAMS+[
-            'prompt'=>'select_account','response_type'=>'code','state'=>$state,'code_challenge_method'=>'S256',
-            'code_challenge'=>rtrim(strtr(base64_encode(hash('sha256',$verifier,true)),'+/','-_'),'='),
-        ]),302,self::HEADERS);
-    }
-
-    #[SecurityStrategy(Firewall::STRATEGY_NO_CHECK)]
-    #[Route('front/callback', name:'polonientra_callback', methods:['GET'])]
-    public function callback(Request $request): Response
-    {
-        $failed = new Response('Login Microsoft indisponível. Confirme a importação da conta com a TI e <a href="/">volte ao GLPI</a>.',403,self::HEADERS);
-        $flow = $_SESSION['polonientra_flow'] ?? null;
-        if (!$flow || \Session::getLoginUserID() || $flow[2]<time()
-            || !hash_equals($flow[0],$request->query->getString('state'))) {
-            return $failed;
-        }
-        unset($_SESSION['polonientra_flow']);
-        $code = $request->query->getString('code');
-        if (!$code || !empty($_SESSION['mfa_success']) || !empty($_SESSION['mfa_exploit_grace_period'])) {
-            return $failed;
-        }
-        try {
-            $http = new \GuzzleHttp\Client(['allow_redirects'=>false,'timeout'=>15,'connect_timeout'=>5,'http_errors'=>false]);
-            $res = $http->post(self::BASE.'token',['form_params'=>self::PARAMS+[
-                'grant_type'=>'authorization_code','code'=>$code,'code_verifier'=>$flow[1],
-                'client_secret'=>trim(file_get_contents(GLPI_CONFIG_DIR.'/polonientra.key')),
-            ]]);
-            if ($res->getStatusCode()!==200) {
-                return $failed;
-            }
-            $token = json_decode((string)$res->getBody(),true,8,JSON_THROW_ON_ERROR)['access_token'] ?? '';
-            if (!$token) {
-                return $failed;
-            }
-            $me = $http->get('https://graph.microsoft.com/v1.0/me?$select=id',[
-                'headers'=>['Authorization'=>'Bearer '.$token],
-            ]);
-            $oid = strtolower(json_decode((string)$me->getBody(),true,8,JSON_THROW_ON_ERROR)['id'] ?? '');
-            if ($me->getStatusCode()!==200 || !preg_match('/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/D',$oid)) {
-                return $failed;
-            }
-        } catch (\Throwable $e) {
+        if (!empty($_SESSION['mfa_success']) || !empty($_SESSION['mfa_exploit_grace_period'])) {
             return $failed;
         }
         // Delegate MFA, audit logging and session initialization to GLPI.

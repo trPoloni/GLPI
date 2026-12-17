@@ -11,6 +11,8 @@ function plugin_version_polonientra(): array
 function plugin_init_polonientra(): void
 {
     global $PLUGIN_HOOKS;
+    $PLUGIN_HOOKS['add_javascript']['polonientra'][] = 'js/portal.js';
+    $PLUGIN_HOOKS['add_javascript_anonymous_page']['polonientra'] = 'js/portal.js';
     $PLUGIN_HOOKS['display_login']['polonientra'] = 'plugin_polonientra_login';
     if (Session::haveRight('config',UPDATE) && Session::haveRight('user',CREATE)
         && Session::haveRight('profile',UPDATE)) {
@@ -20,7 +22,5 @@ function plugin_init_polonientra(): void
 
 function plugin_polonientra_login(): void
 {
-    if (is_readable(GLPI_CONFIG_DIR.'/polonientra.key')) {
-        echo '<a class="btn btn-primary w-100 my-2" target="_blank" rel="noopener" href="https://glpi.intranet.trpoloni.com.br/plugins/polonientra/front/login">Entrar com Microsoft 365</a>';
-    }
+    echo '<a id="poloni-office" class="btn btn-primary w-100 my-2" href="/plugins/polonientra/front/login">Entrar com Microsoft 365</a>';
 }
