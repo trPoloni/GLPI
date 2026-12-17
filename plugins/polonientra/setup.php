@@ -16,6 +16,7 @@ function plugin_init_polonientra(): void
     $PLUGIN_HOOKS['display_login']['polonientra'] = 'plugin_polonientra_login';
     if (Session::haveRight('config',UPDATE) && Session::haveRight('user',CREATE)
         && Session::haveRight('profile',UPDATE)) {
+        $PLUGIN_HOOKS['add_javascript']['polonientra'][] = 'js/sync.js';
         $PLUGIN_HOOKS['config_page']['polonientra'] = 'front/import';
     }
 }

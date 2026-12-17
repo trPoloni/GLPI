@@ -7,6 +7,10 @@
       window.parent.postMessage('poloni:local', portal);
     }
   }, true);
+  document.addEventListener('click', event => {
+    const anchor = event.target instanceof Element && event.target.closest('a[target="_blank"]');
+    if (embedded && anchor && anchor.origin === location.origin) anchor.target = '_self';
+  }, true);
   function init() {
     const office = document.getElementById('poloni-office');
     if (office && embedded) {
@@ -20,9 +24,14 @@
       const params = new URLSearchParams(location.search);
       if (params.get('poloni_local') === '1') sessionStorage.setItem('poloniLocal','1');
       if (sessionStorage.getItem('poloniLocal') !== '1') {
-        const form = document.querySelector('input[name="login_name"]')?.closest('form');
-        if (form) form.hidden = true;
-        location.replace(office.href);
+        // The portal starts SSO on launch. After logout wait for an explicit sign-in.
+        const card = document.createElement('main');
+        card.className = 'container py-5 text-center';
+        const title = document.createElement('h1');
+        title.textContent = 'GLPI • Portal Poloni';
+        office.className = 'btn btn-primary my-3';
+        card.append(title, office);
+        document.body.replaceChildren(card);
       }
     } else if (!office) {
       sessionStorage.removeItem('poloniLocal');
