@@ -5,6 +5,8 @@ define('PLUGIN_POLONIITSM_VERSION', '0.1.0');
 function plugin_init_poloniitsm()
 {
     global $PLUGIN_HOOKS;
+    require_once __DIR__ . '/poloni-self.php';
+    poloni_ss_register();
     require_once __DIR__ . '/projectmail.php';
     $PLUGIN_HOOKS['item_action_targets']['poloniitsm'][NotificationTargetProjectTask::class] = 'plugin_poloniitsm_project_mail';
 
