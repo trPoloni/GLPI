@@ -6,7 +6,7 @@ cd "$dir"
 mkdir old
 tr -d '\r' | base64 -d | tar xzf -
 p=/var/www/glpi/plugins/poloniitsm
-files=(public/js/poloni-self-v7.js src/Controller/MeusRelatoriosController.php src/Controller/NovoChamadoController.php poloni-self.php)
+files=(public/js/poloni-categories-v1.js public/js/poloni-self-v7.js src/Controller/MeusRelatoriosController.php src/Controller/NovoChamadoController.php poloni-self.php)
 for f in "${files[@]}"; do
   chmod 644 "$f"
   if [[ "$f" == *.php ]]; then docker exec -i glpi php -l < "$f"; fi

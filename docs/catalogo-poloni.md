@@ -27,3 +27,7 @@ A rotina ops/publicar-catalogo.sh recebe pela entrada padrão um tar.gz em Base6
 ## Prévia no formulário
 
 O campo Atribuído exibe o técnico ativo cadastrado na categoria. Selecione outra categoria para atualizar a prévia. Sem responsável ativo, aparece “A definir”. O campo é somente leitura e o servidor determina a atribuição ao criar o chamado.
+
+## Pesquisa de categorias
+
+Na criação de chamados, pesquise por nome ou caminho sem acentos. Clique no resultado ou use as setas e Enter. Esc limpa o texto. A seleção dispara o evento original do GLPI. O Self-Service usa as opções visíveis e atualiza a prévia. O técnico consulta todas as páginas do seletor da entidade e tipo, preservando as regras de atribuição. O campo original permanece disponível. Valide com node --test tests/categories.cjs tests/self-navigation.cjs.

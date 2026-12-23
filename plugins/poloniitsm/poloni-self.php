@@ -50,5 +50,6 @@ function poloni_ss_register(): void {
     };
     $PLUGIN_HOOKS['add_css']['poloniitsm'][]='css/poloni-welcome-v5.css';
     $PLUGIN_HOOKS['add_javascript']['poloniitsm'][]='js/poloni-self-v7.js';
+    $PLUGIN_HOOKS['add_javascript']['poloniitsm'][]='js/poloni-categories-v1.js';
 }
 
