@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const script = require.resolve('../plugins/poloniitsm/public/js/poloni-self-v5.js');
+const script = require.resolve('../plugins/poloniitsm/public/js/poloni-self-v6.js');
 function run(pathname, search='', profile='Self-Service',custom=false) {
   const events=[], origin='https://glpi.example';
   const nav={querySelector:s=>s.includes('ticket.php')?{href:origin+'/front/ticket.php'}:s.includes('ServiceCatalog')?{href:origin+'/ServiceCatalog'}:custom,
@@ -19,7 +19,7 @@ test('substitui menu padrão do print e mantém abertura',()=>assert.deepEqual(r
 test('preserva links diretos',()=>assert.deepEqual(run('/Helpdesk','?id=5'),[links]));
 test('preserva outros perfis',()=>assert.deepEqual(run('/Helpdesk','','Technician'),[]));
 test('sem ciclo de redirecionamento',()=>assert.deepEqual(run('/front/ticket.php'),[links]));
-test('impressão',()=>assert.deepEqual(run('/plugins/poloniitsm/front/meus-relatorios'),[links,'print']));
+test('relatório sem impressão',()=>assert.deepEqual(run('/plugins/poloniitsm/front/meus-relatorios'),[links]));
 test('não duplica menu nativo',()=>assert.deepEqual(run('/Helpdesk','','Self-Service',true),[]));
 test('catálogo leva direto ao formulário',()=>assert.deepEqual(run('/ServiceCatalog'),[links,'https://glpi.example/plugins/poloniitsm/front/novo-chamado']));
 test('técnico mantém catálogo',()=>assert.deepEqual(run('/ServiceCatalog','','Technician'),[]));

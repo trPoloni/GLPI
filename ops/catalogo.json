@@ -1,0 +1,1339 @@
+{
+ "TI": [
+  "TI",
+  "",
+  "00000",
+  0,
+  "Raiz única de categorias de TI da entidade POLONI."
+ ],
+ "TI.01": [
+  "Sistemas Corporativos",
+  "TI",
+  "00000",
+  0,
+  "Classificação pelo produto e processo de negócio afetado."
+ ],
+ "TI.01.01": [
+  "TMS Senior (SV3 / XT)",
+  "TI.01",
+  "11111",
+  9,
+  "Gestão de transportes e módulos relacionados. Informar ambiente, unidade e rotina."
+ ],
+ "TI.01.01.01": [
+  "Cadastros e tabelas comerciais",
+  "TI.01.01",
+  "01100",
+  9,
+  "Clientes, fornecedores, motoristas, veículos, tabelas de frete e parâmetros comerciais."
+ ],
+ "TI.01.01.02": [
+  "Comercial, cotação e contratação de frete",
+  "TI.01.01",
+  "01100",
+  9,
+  "Cotação, negociação, tarifas, contratos e cálculo de frete."
+ ],
+ "TI.01.01.03": [
+  "Operação, coleta, expedição e entregas",
+  "TI.01.01",
+  "01100",
+  9,
+  "Ordens, planejamento, embarque, viagem, entrega, comprovantes e ocorrências."
+ ],
+ "TI.01.01.04": [
+  "CT-e, MDF-e e documentos de transporte",
+  "TI.01.01",
+  "01100",
+  9,
+  "Emissão, autorização, cancelamento, encerramento e rejeições."
+ ],
+ "TI.01.01.05": [
+  "CIOT, vale-pedágio e pagamento de frete",
+  "TI.01.01",
+  "01100",
+  9,
+  "Emissão, integração, divergências e registros de CIOT/VPO."
+ ],
+ "TI.01.01.06": [
+  "Fiscal, NF-e, NFS-e e tributos",
+  "TI.01.01",
+  "01100",
+  9,
+  "Notas, XML, impostos, escrituração e parametrizações."
+ ],
+ "TI.01.01.07": [
+  "Financeiro, cobrança e pagamentos",
+  "TI.01.01",
+  "01100",
+  9,
+  "Contas a pagar/receber, faturamento, boletos, CNAB, conciliação."
+ ],
+ "TI.01.01.08": [
+  "Suprimentos, compras e aprovações",
+  "TI.01.01",
+  "01100",
+  9,
+  "Requisições, cotação, orçamento, ordens de compra e alçadas."
+ ],
+ "TI.01.01.09": [
+  "Estoque, depósitos e inventário",
+  "TI.01.01",
+  "01100",
+  9,
+  "Itens, saldos, endereços, transferências, movimentos e inventário."
+ ],
+ "TI.01.01.10": [
+  "Frota, manutenção e abastecimento",
+  "TI.01.01",
+  "01100",
+  9,
+  "Controle de frota, pneus, manutenção ou combustível, quando habilitado."
+ ],
+ "TI.01.01.11": [
+  "Contabilidade, custos e controladoria",
+  "TI.01.01",
+  "01100",
+  9,
+  "Integração contábil, lançamentos, apropriações e fechamento."
+ ],
+ "TI.01.01.12": [
+  "Relatórios, consultas e rotinas do TMS",
+  "TI.01.01",
+  "01100",
+  9,
+  "Relatórios nativos, consultas, dúvidas ou ajustes de rotinas."
+ ],
+ "TI.01.01.13": [
+  "Erro geral ou indisponibilidade do TMS",
+  "TI.01.01",
+  "01000",
+  9,
+  "Falha sistêmica de abertura, processamento ou desempenho sem módulo identificado."
+ ],
+ "TI.01.01.14": [
+  "Administração, atualização e homologação do TMS",
+  "TI.01.01",
+  "01111",
+  9,
+  "Versão, parâmetros técnicos, serviços, ambiente de testes e abertura de escalonamento técnico."
+ ],
+ "TI.01.02": [
+  "HCM Senior",
+  "TI.01",
+  "11111",
+  9,
+  "Folha, RH e gestão de pessoas."
+ ],
+ "TI.01.02.01": [
+  "Admissão, cadastro e desligamento no HCM",
+  "TI.01.02",
+  "01100",
+  9,
+  "Movimentação cadastral de colaboradores dentro do HCM. Acessos de TI em Admissão/Desligamento."
+ ],
+ "TI.01.02.02": [
+  "Folha de pagamento e encargos",
+  "TI.01.02",
+  "01100",
+  9,
+  "Cálculos, rubricas, eventos, férias, rescisão e fechamento."
+ ],
+ "TI.01.02.03": [
+  "Ponto, jornada e banco de horas",
+  "TI.01.02",
+  "01100",
+  9,
+  "Marcações, escalas, apuração, integrações de ponto e horas extras."
+ ],
+ "TI.01.02.04": [
+  "eSocial e obrigações trabalhistas",
+  "TI.01.02",
+  "01100",
+  9,
+  "Eventos, envio, validação e rejeições."
+ ],
+ "TI.01.02.05": [
+  "Benefícios e saúde ocupacional",
+  "TI.01.02",
+  "01100",
+  9,
+  "Rotinas de benefícios e SST, se implantadas."
+ ],
+ "TI.01.02.06": [
+  "Gestão de pessoas e portal do colaborador",
+  "TI.01.02",
+  "01100",
+  9,
+  "Autoatendimento, documentos, avaliações e rotinas de RH habilitadas."
+ ],
+ "TI.01.02.07": [
+  "Relatórios e consultas do HCM",
+  "TI.01.02",
+  "01100",
+  9,
+  "Relatórios e consultas nativas do produto."
+ ],
+ "TI.01.02.08": [
+  "Erro geral ou indisponibilidade do HCM",
+  "TI.01.02",
+  "01000",
+  9,
+  "Falha sistêmica, lentidão, acesso à aplicação após autenticar."
+ ],
+ "TI.01.02.09": [
+  "Administração, atualização e homologação do HCM",
+  "TI.01.02",
+  "01111",
+  9,
+  "Versões, ambiente, regras, serviços e análise técnica."
+ ],
+ "TI.01.03": [
+  "Logis TMS",
+  "TI.01",
+  "11111",
+  10,
+  "Aplicação Logis TMS; módulos a validar com o responsável interno."
+ ],
+ "TI.01.03.01": [
+  "Operação e movimentações",
+  "TI.01.03",
+  "01100",
+  10,
+  "Rotinas operacionais disponíveis no Logis TMS."
+ ],
+ "TI.01.03.02": [
+  "Documentos, registros e consultas",
+  "TI.01.03",
+  "01100",
+  10,
+  "Dúvidas, registros, divergências e relatórios do produto."
+ ],
+ "TI.01.03.03": [
+  "Falha, lentidão ou indisponibilidade",
+  "TI.01.03",
+  "01000",
+  10,
+  "Erro generalizado ou funcionalidade que não opera."
+ ],
+ "TI.01.03.04": [
+  "Parametrização e evolução do Logis TMS",
+  "TI.01.03",
+  "00111",
+  10,
+  "Alterações técnicas e homologação."
+ ],
+ "TI.01.04": [
+  "CRM Polaris",
+  "TI.01",
+  "11111",
+  10,
+  "Gestão comercial e relacionamento de clientes."
+ ],
+ "TI.01.04.01": [
+  "Clientes, contatos e cadastro",
+  "TI.01.04",
+  "01100",
+  10,
+  "Registros e manutenção de clientes e contatos."
+ ],
+ "TI.01.04.02": [
+  "Oportunidades, atividades e funil comercial",
+  "TI.01.04",
+  "01100",
+  10,
+  "Fluxo comercial, negócios, tarefas e acompanhamento."
+ ],
+ "TI.01.04.03": [
+  "Relatórios e consultas do CRM",
+  "TI.01.04",
+  "01100",
+  10,
+  "Consultas, indicadores e relatórios nativos."
+ ],
+ "TI.01.04.04": [
+  "Falha, lentidão ou indisponibilidade",
+  "TI.01.04",
+  "01000",
+  10,
+  "Erro da aplicação, tela ou processamento."
+ ],
+ "TI.01.04.05": [
+  "Parametrização e evolução do CRM",
+  "TI.01.04",
+  "00111",
+  10,
+  "Configurações, regras, customização e homologação."
+ ],
+ "TI.01.05": [
+  "Papyrus",
+  "TI.01",
+  "11111",
+  10,
+  "Produto informado; validar escopo e nomes de módulos antes de detalhar."
+ ],
+ "TI.01.05.01": [
+  "Uso, registros e funcionalidades",
+  "TI.01.05",
+  "01100",
+  10,
+  "Solicitações e dúvidas de uso das funcionalidades implantadas."
+ ],
+ "TI.01.05.02": [
+  "Falha, lentidão ou indisponibilidade",
+  "TI.01.05",
+  "01000",
+  10,
+  "Erro funcional, indisponibilidade ou falha de processamento."
+ ],
+ "TI.01.05.03": [
+  "Configuração e evolução do Papyrus",
+  "TI.01.05",
+  "00111",
+  10,
+  "Administração, ajustes e homologação técnica."
+ ],
+ "TI.01.06": [
+  "Smart Guide",
+  "TI.01",
+  "11111",
+  10,
+  "Produto informado; validar escopo e nomes de módulos antes de detalhar."
+ ],
+ "TI.01.06.01": [
+  "Uso, registros e funcionalidades",
+  "TI.01.06",
+  "01100",
+  10,
+  "Solicitações e dúvidas de uso das funcionalidades implantadas."
+ ],
+ "TI.01.06.02": [
+  "Falha, lentidão ou indisponibilidade",
+  "TI.01.06",
+  "01000",
+  10,
+  "Erro funcional, indisponibilidade ou falha de processamento."
+ ],
+ "TI.01.06.03": [
+  "Configuração e evolução do Smart Guide",
+  "TI.01.06",
+  "00111",
+  10,
+  "Administração, ajustes e homologação técnica."
+ ],
+ "TI.01.07": [
+  "GLPI e portal de chamados",
+  "TI.01",
+  "11111",
+  8,
+  "Uso do portal e administração do ITSM."
+ ],
+ "TI.01.07.01": [
+  "Portal, chamados e notificações",
+  "TI.01.07",
+  "01100",
+  8,
+  "Dúvidas de uso, erro de registro, acompanhamento ou notificações do GLPI."
+ ],
+ "TI.01.07.02": [
+  "Inventário e cadastro de ativos no GLPI",
+  "TI.01.07",
+  "01111",
+  8,
+  "Agentes, inventário automático, reconciliação e cadastro técnico."
+ ],
+ "TI.01.07.03": [
+  "Formulários, categorias, regras e SLA",
+  "TI.01.07",
+  "00111",
+  8,
+  "Configuração do catálogo, regras, entidades, perfis, formulários e SLA."
+ ],
+ "TI.01.07.04": [
+  "Plugins, atualização e manutenção do GLPI",
+  "TI.01.07",
+  "01111",
+  8,
+  "Falhas de plugin, upgrades, logs e manutenção técnica."
+ ],
+ "TI.01.08": [
+  "Aplicação de operação (App)",
+  "TI.01",
+  "11111",
+  10,
+  "Aplicativo de operação já cadastrado no GLPI. Confirmar se é distinto do Logis e Smart Guide."
+ ],
+ "TI.01.08.01": [
+  "Uso e registros operacionais do aplicativo",
+  "TI.01.08",
+  "01100",
+  10,
+  "Registros, atividades operacionais e dúvidas de utilização."
+ ],
+ "TI.01.08.02": [
+  "Sincronização, erro ou indisponibilidade do app",
+  "TI.01.08",
+  "01000",
+  10,
+  "Falha do aplicativo, sincronização funcional ou desempenho."
+ ],
+ "TI.01.08.03": [
+  "Configuração e evolução do aplicativo",
+  "TI.01.08",
+  "00111",
+  10,
+  "Administração, publicação, testes e parametrização."
+ ],
+ "TI.01.09": [
+  "PWL - Apoio Fiscal",
+  "TI.01",
+  "11111",
+  8,
+  "Sistema já presente no cadastro atual; validar continuidade."
+ ],
+ "TI.01.09.01": [
+  "Operação e rotinas fiscais no PWL",
+  "TI.01.09",
+  "01100",
+  8,
+  "Apoio fiscal, funções habilitadas e dúvidas de uso."
+ ],
+ "TI.01.09.02": [
+  "Falha, lentidão ou indisponibilidade",
+  "TI.01.09",
+  "01000",
+  8,
+  "Falha funcional ou técnica percebida pelo usuário."
+ ],
+ "TI.01.09.03": [
+  "Configuração e evolução do PWL",
+  "TI.01.09",
+  "00111",
+  8,
+  "Ajustes técnicos, parâmetros e homologação."
+ ],
+ "TI.01.10": [
+  "Outros sistemas internos",
+  "TI.01",
+  "11111",
+  8,
+  "Aplicações sem categoria própria; criar nova categoria apenas se recorrente."
+ ],
+ "TI.01.10.01": [
+  "Intranet, portal de clientes e sistemas internos",
+  "TI.01.10",
+  "01100",
+  8,
+  "Uso ou falha de outros portais/aplicativos internos (se existentes)."
+ ],
+ "TI.01.10.02": [
+  "Solicitação de módulo, melhoria ou nova funcionalidade",
+  "TI.01.10",
+  "00100",
+  8,
+  "Necessidade de evolução de um sistema sem categoria específica; informar processo."
+ ],
+ "TI.01.10.03": [
+  "Manutenção técnica e homologação de sistemas",
+  "TI.01.10",
+  "01111",
+  8,
+  "Ambientes, licenciamento, implantação, atualização e análise técnica de outras aplicações."
+ ],
+ "TI.02": [
+  "Rede, Internet e Conectividade",
+  "TI",
+  "11111",
+  12,
+  "Conectividade entre estações, filiais, serviços e ambientes."
+ ],
+ "TI.02.01": [
+  "Rede cabeada",
+  "TI.02",
+  "01100",
+  12,
+  "Conexão por cabo, tomada, ponto de rede ou falha de acesso local."
+ ],
+ "TI.02.02": [
+  "Wi-Fi (rede sem fio)",
+  "TI.02",
+  "01100",
+  12,
+  "Conexão, sinal instável, acesso ou rede de visitantes."
+ ],
+ "TI.02.03": [
+  "Internet e link de unidade",
+  "TI.02",
+  "01100",
+  12,
+  "Queda, lentidão ou indisponibilidade do link de internet. Informar unidade e abrangência."
+ ],
+ "TI.02.04": [
+  "VPN e acesso remoto à rede",
+  "TI.02",
+  "01100",
+  12,
+  "Falha de túnel, cliente VPN ou solicitação de acesso remoto. Permissão de conta vai em Acessos."
+ ],
+ "TI.02.05": [
+  "Telefonia IP e ramais",
+  "TI.02",
+  "01100",
+  12,
+  "Ramal, chamadas e configuração de telefonia corporativa, se aplicável."
+ ],
+ "TI.02.06": [
+  "Cabeamento e expansão de pontos",
+  "TI.02",
+  "00100",
+  12,
+  "Instalação, identificação ou remanejamento de pontos de rede."
+ ],
+ "TI.02.07": [
+  "Switches, roteadores e access points",
+  "TI.02",
+  "01111",
+  12,
+  "Equipamentos de rede, configuração, firmware e monitoramento."
+ ],
+ "TI.02.08": [
+  "DNS, DHCP, VLAN e roteamento",
+  "TI.02",
+  "01111",
+  12,
+  "Serviços, endereçamento e segmentação de rede."
+ ],
+ "TI.02.09": [
+  "Links entre unidades e contingência",
+  "TI.02",
+  "01111",
+  12,
+  "WAN, redundância, failover e diagnóstico de operadora."
+ ],
+ "TI.03": [
+  "Infraestrutura de Tecnologia",
+  "TI",
+  "11111",
+  13,
+  "Operação técnica de datacenter, virtualização, nuvem, serviços e continuidade."
+ ],
+ "TI.03.01": [
+  "Servidores e hospedagem",
+  "TI.03",
+  "00000",
+  13,
+  "Recursos locais, virtuais e serviços em nuvem."
+ ],
+ "TI.03.01.01": [
+  "Servidor local e sistema operacional",
+  "TI.03.01",
+  "01111",
+  13,
+  "Servidores físicos, Windows/Linux, sistema operacional e serviços locais."
+ ],
+ "TI.03.01.02": [
+  "Virtualização, hipervisor e máquinas virtuais",
+  "TI.03.01",
+  "01111",
+  13,
+  "Hosts, VMs, snapshots, capacidade e disponibilidade."
+ ],
+ "TI.03.01.03": [
+  "Cloud, IaaS e PaaS",
+  "TI.03.01",
+  "01111",
+  13,
+  "Instâncias, storage, redes e serviços de nuvem."
+ ],
+ "TI.03.01.04": [
+  "Ambiente de produção, teste e homologação",
+  "TI.03.01",
+  "01111",
+  13,
+  "Provisionamento, alterações, validações e liberação de ambientes."
+ ],
+ "TI.03.01.05": [
+  "Containers, proxy e serviços web",
+  "TI.03.01",
+  "01111",
+  13,
+  "Docker, containers, reverse proxy, certificados de serviços e hospedagem."
+ ],
+ "TI.03.02": [
+  "Armazenamento e bancos de dados",
+  "TI.03",
+  "00000",
+  8,
+  "Recursos persistentes e serviços de dados operacionais."
+ ],
+ "TI.03.02.01": [
+  "Banco de dados - disponibilidade e administração",
+  "TI.03.02",
+  "01111",
+  8,
+  "SQL Server, PostgreSQL, MySQL ou outros: instância, conexões, manutenção e desempenho."
+ ],
+ "TI.03.02.02": [
+  "Armazenamento, disco e capacidade",
+  "TI.03.02",
+  "01111",
+  8,
+  "Discos, volumes, storage, quotas e capacidade."
+ ],
+ "TI.03.02.03": [
+  "Servidor de arquivos e compartilhamentos",
+  "TI.03.02",
+  "01111",
+  8,
+  "Serviço de arquivos, disponibilidade e capacidade. Permissões em Acessos."
+ ],
+ "TI.03.02.04": [
+  "Replicação e alta disponibilidade",
+  "TI.03.02",
+  "01111",
+  8,
+  "Replicação, cluster, disponibilidade e consistência da camada técnica."
+ ],
+ "TI.03.03": [
+  "Backup e continuidade",
+  "TI.03",
+  "00000",
+  13,
+  "Proteção e recuperação de dados e serviços."
+ ],
+ "TI.03.03.01": [
+  "Restauração de arquivo ou informação",
+  "TI.03.03",
+  "00100",
+  13,
+  "Pedido autorizado de restauração. Informar fonte, caminho e data aproximada."
+ ],
+ "TI.03.03.02": [
+  "Falha de backup e rotinas de cópia",
+  "TI.03.03",
+  "01111",
+  13,
+  "Jobs, retenção, repositórios e falhas de backup."
+ ],
+ "TI.03.03.03": [
+  "Teste de restauração e recuperação de desastre",
+  "TI.03.03",
+  "00111",
+  13,
+  "Validação periódica de RPO/RTO, recuperação e contingência."
+ ],
+ "TI.03.04": [
+  "Monitoramento e sustentação",
+  "TI.03",
+  "00000",
+  13,
+  "Alertas, manutenção e disponibilidade de serviços."
+ ],
+ "TI.03.04.01": [
+  "Alerta de monitoramento e disponibilidade",
+  "TI.03.04",
+  "01010",
+  13,
+  "Alertas de serviços/hosts e investigação de incidente."
+ ],
+ "TI.03.04.02": [
+  "Nobreak, energia e ambiente técnico",
+  "TI.03.04",
+  "01111",
+  13,
+  "Energia de ativos, UPS, rack e infraestrutura física de TI."
+ ],
+ "TI.03.04.03": [
+  "Manutenção preventiva, patches e capacidade",
+  "TI.03.04",
+  "00111",
+  13,
+  "Patches, manutenção de servidores e planejamento de capacidade."
+ ],
+ "TI.04": [
+  "Equipamentos e ambiente de trabalho",
+  "TI",
+  "00000",
+  0,
+  "Atendimento ao usuário, acessos, equipamentos, dispositivos móveis, estação de trabalho e recursos audiovisuais."
+ ],
+ "TI.04.01": [
+  "Atendimento ao Usuário",
+  "TI.04",
+  "11111",
+  9,
+  "Triagem, orientação, contas, autenticação e permissões de acesso."
+ ],
+ "TI.04.01.01": [
+  "Não sei qual categoria utilizar",
+  "TI.04.01",
+  "01100",
+  9,
+  "Triagem pelo Service Desk. Reclassificar antes do encerramento."
+ ],
+ "TI.04.01.02": [
+  "Orientação sobre os serviços de TI",
+  "TI.04.01",
+  "00100",
+  9,
+  "Dúvidas gerais sobre canais, procedimentos e atendimento."
+ ],
+ "TI.04.01.03": [
+  "Senha esquecida ou conta bloqueada",
+  "TI.04.01",
+  "01100",
+  9,
+  "Redefinição autorizada de senha ou desbloqueio. Nunca solicitar senha."
+ ],
+ "TI.04.01.04": [
+  "Não consigo entrar no sistema",
+  "TI.04.01",
+  "01000",
+  9,
+  "Falha de autenticação, conta ou credenciais. Informar qual aplicação."
+ ],
+ "TI.04.01.05": [
+  "Autenticação multifator (MFA)",
+  "TI.04.01",
+  "01100",
+  9,
+  "Configuração, troca de aparelho, falha ou recuperação de MFA."
+ ],
+ "TI.04.01.06": [
+  "Conta e licença de usuário",
+  "TI.04.01",
+  "00100",
+  9,
+  "Criação, alteração de conta ou atribuição de licença mediante aprovação."
+ ],
+ "TI.04.01.07": [
+  "Permissões e perfis de acesso",
+  "TI.04.01",
+  "01100",
+  9,
+  "Acesso a módulos, pastas, grupos, aplicativos e permissões. Identificar sistema e perfil."
+ ],
+ "TI.04.01.08": [
+  "Acesso externo, visitante ou terceiro",
+  "TI.04.01",
+  "00100",
+  9,
+  "Concessão temporária de acesso com justificativa, responsável e validade."
+ ],
+ "TI.04.02": [
+  "Equipamentos (Computadores e notebooks)",
+  "TI.04",
+  "11111",
+  9,
+  "Equipamentos de estação de trabalho."
+ ],
+ "TI.04.02.01": [
+  "Notebook",
+  "TI.04.02",
+  "01100",
+  9,
+  "Falha física, bateria, carregamento, travamentos ou solicitação de equipamento."
+ ],
+ "TI.04.02.02": [
+  "Desktop",
+  "TI.04.02",
+  "01100",
+  9,
+  "Falha física, desempenho ou solicitação de computador."
+ ],
+ "TI.04.02.03": [
+  "Monitor",
+  "TI.04.02",
+  "01100",
+  9,
+  "Sem imagem, defeito, instalação ou troca."
+ ],
+ "TI.04.02.04": [
+  "Teclado, mouse e acessórios",
+  "TI.04.02",
+  "01100",
+  9,
+  "Docks, adaptadores, carregadores, cabos e acessórios."
+ ],
+ "TI.04.02.05": [
+  "Kit tecnológico",
+  "TI.04.02",
+  "00100",
+  9,
+  "Entrega, composição, transferência ou reposição de kit de trabalho autorizado."
+ ],
+ "TI.04.02.06": [
+  "Preparação, troca ou devolução de equipamento",
+  "TI.04.02",
+  "00100",
+  9,
+  "Formatação, configuração inicial, movimentação ou devolução de ativo."
+ ],
+ "TI.04.03": [
+  "Dispositivos móveis",
+  "TI.04",
+  "11111",
+  12,
+  "Ativos utilizados por equipes de campo, motoristas ou unidades."
+ ],
+ "TI.04.03.01": [
+  "Celular corporativo e tablet",
+  "TI.04.03",
+  "01100",
+  12,
+  "Falha física, configuração, troca ou solicitação."
+ ],
+ "TI.04.03.02": [
+  "Linha móvel, chip e dados móveis",
+  "TI.04.03",
+  "01100",
+  12,
+  "Falha de linha, SIM, plano ou ativação."
+ ],
+ "TI.04.03.03": [
+  "Coletor, leitor de código de barras e acessórios",
+  "TI.04.03",
+  "01100",
+  12,
+  "Leitura, pareamento ou defeito de dispositivo operacional, se utilizado."
+ ],
+ "TI.04.03.04": [
+  "Gestão de dispositivos móveis (MDM)",
+  "TI.04.03",
+  "01111",
+  12,
+  "Inventário, políticas, gestão remota e implantação."
+ ],
+ "TI.04.04": [
+  "Estação de trabalho",
+  "TI.04",
+  "00000",
+  9,
+  "Sistema operacional e aplicativos locais de produtividade."
+ ],
+ "TI.04.04.01": [
+  "Windows e desempenho da estação",
+  "TI.04.04",
+  "01100",
+  9,
+  "Falha de inicialização, lentidão, atualização ou configuração local."
+ ],
+ "TI.04.04.02": [
+  "Instalação e atualização de programas",
+  "TI.04.04",
+  "00100",
+  9,
+  "Software autorizado fora dos módulos de sistemas e M365."
+ ],
+ "TI.04.04.03": [
+  "Programa local com erro",
+  "TI.04.04",
+  "01000",
+  9,
+  "Falha de aplicativo instalado não coberto por categoria própria."
+ ],
+ "TI.04.04.04": [
+  "Acesso remoto e suporte à estação",
+  "TI.04.04",
+  "00100",
+  9,
+  "Orientação/configuração de ferramenta corporativa de suporte."
+ ],
+ "TI.04.05": [
+  "Áudio, vídeo e salas",
+  "TI.04",
+  "11111",
+  8,
+  "Recursos locais de reunião e comunicação visual."
+ ],
+ "TI.04.05.01": [
+  "Televisor e painel de informação",
+  "TI.04.05",
+  "01100",
+  8,
+  "Tela, cabo, conexão local, imagem ou equipamento. Conteúdo/BI deve ir para Dados e BI."
+ ],
+ "TI.04.05.02": [
+  "Webcam, headset, microfone e som",
+  "TI.04.05",
+  "01100",
+  8,
+  "Falha ou instalação de áudio/vídeo."
+ ],
+ "TI.04.05.03": [
+  "Sala de reunião e videoconferência",
+  "TI.04.05",
+  "01100",
+  8,
+  "Hardware da sala e recursos audiovisuais. Teams fica em Microsoft 365."
+ ],
+ "TI.06": [
+  "Impressão e Digitalização",
+  "TI",
+  "11111",
+  9,
+  "TI é o ponto único de contato; aciona a locadora quando necessário."
+ ],
+ "TI.06.01": [
+  "Impressora não imprime ou apresenta erro",
+  "TI.06",
+  "01000",
+  9,
+  "Atolamento, papel, qualidade, falha de impressão ou painel de erro."
+ ],
+ "TI.06.02": [
+  "Instalação, fila e configuração de impressora",
+  "TI.06",
+  "01100",
+  9,
+  "Driver, impressora de rede, fila, mapeamento e configuração."
+ ],
+ "TI.06.03": [
+  "Toner, suprimentos e manutenção",
+  "TI.06",
+  "01100",
+  9,
+  "Solicitação de insumos ou defeito que exige avaliação da TI/locadora."
+ ],
+ "TI.06.04": [
+  "Scanner e digitalização",
+  "TI.06",
+  "01100",
+  9,
+  "Falha ou configuração de digitalização, scanner ou multifuncional."
+ ],
+ "TI.06.05": [
+  "Solicitação, troca ou remanejamento de impressora",
+  "TI.06",
+  "00100",
+  9,
+  "Novo equipamento, retirada, transferência ou substituição com aprovação."
+ ],
+ "TI.06.06": [
+  "Acompanhamento de locadora",
+  "TI.06",
+  "01111",
+  9,
+  "Registro de protocolo, prazo, visita e acompanhamento pela TI; não abrir chamado externo direto."
+ ],
+ "TI.07": [
+  "Identidade e ciclo de vida",
+  "TI",
+  "00000",
+  12,
+  "Admissão, movimentação, desligamento e administração técnica de identidades e diretórios."
+ ],
+ "TI.07.03": [
+  "Admissão, movimentação e desligamento",
+  "TI.07",
+  "11111",
+  12,
+  "Solicitações formais de ciclo de vida de colaborador."
+ ],
+ "TI.07.03.01": [
+  "Admissão - preparação de acessos",
+  "TI.07.03",
+  "00100",
+  12,
+  "Onboarding: usuário, licenças, perfis e provisionamento; acionar tarefas de ativos."
+ ],
+ "TI.07.03.02": [
+  "Mudança de função ou unidade",
+  "TI.07.03",
+  "00100",
+  12,
+  "Revisar acessos, grupos e ativos de acordo com a nova função."
+ ],
+ "TI.07.03.03": [
+  "Desligamento - revogação de acessos",
+  "TI.07.03",
+  "00100",
+  12,
+  "Bloqueio de acessos, sessões, encaminhamento autorizado e devolução de ativos."
+ ],
+ "TI.07.04": [
+  "Identidade e diretórios (TI) - Pastas de Rede",
+  "TI.07",
+  "11111",
+  13,
+  "Atividades administrativas restritas à TI."
+ ],
+ "TI.07.04.01": [
+  "AD, Entra ID e sincronização de identidades",
+  "TI.07.04",
+  "01011",
+  13,
+  "Falha do diretório, sincronização ou replicação; tratar infraestrutura de identidade."
+ ],
+ "TI.07.04.02": [
+  "SSO, políticas de acesso e contas de serviço",
+  "TI.07.04",
+  "01111",
+  13,
+  "Falhas, configuração e revisão técnica de identidade."
+ ],
+ "TI.07.04.03": [
+  "Auditoria de acessos e privilégios",
+  "TI.07.04",
+  "00111",
+  13,
+  "Revisões internas e evidências de permissões."
+ ],
+ "TI.08": [
+  "Microsoft 365",
+  "TI",
+  "11111",
+  12,
+  "E-mail, produtividade, colaboração e recursos corporativos Microsoft."
+ ],
+ "TI.08.01": [
+  "Outlook e e-mail corporativo",
+  "TI.08",
+  "01100",
+  12,
+  "Envio, recebimento, anexos, calendário, assinatura e regras de e-mail."
+ ],
+ "TI.08.02": [
+  "Caixa compartilhada, grupo e lista de distribuição",
+  "TI.08",
+  "00100",
+  12,
+  "Criação e configuração de caixa, lista, calendário ou grupo, com autorização."
+ ],
+ "TI.08.03": [
+  "Microsoft Teams",
+  "TI.08",
+  "01100",
+  12,
+  "Chats, reuniões, canais, mensagens ou configuração."
+ ],
+ "TI.08.04": [
+  "OneDrive e sincronização de arquivos",
+  "TI.08",
+  "01100",
+  12,
+  "Sincronização de arquivos, armazenamento e restauração permitida."
+ ],
+ "TI.08.05": [
+  "SharePoint e documentos compartilhados",
+  "TI.08",
+  "01100",
+  12,
+  "Bibliotecas, sites, documentos, publicação e colaboração. Permissões vão em Acessos."
+ ],
+ "TI.08.06": [
+  "Word, Excel, PowerPoint e aplicativos Office",
+  "TI.08",
+  "01100",
+  12,
+  "Instalação, ativação autorizada, configuração ou erro de aplicativos."
+ ],
+ "TI.08.07": [
+  "Administração do Microsoft 365",
+  "TI.08",
+  "01111",
+  12,
+  "Exchange, políticas de tenant, licenciamento, conectores e administração."
+ ],
+ "TI.09": [
+  "Dados e BI",
+  "TI",
+  "11111",
+  11,
+  "Indicadores corporativos, extrações e plataforma analítica."
+ ],
+ "TI.09.01": [
+  "Novo painel, indicador ou relatório de BI",
+  "TI.09",
+  "00100",
+  11,
+  "Desenvolvimento de relatório, dashboard ou indicador com escopo e público."
+ ],
+ "TI.09.02": [
+  "Ajuste em painel ou indicador existente",
+  "TI.09",
+  "00100",
+  11,
+  "Mudança de regra, layout, dimensão, métrica ou filtro."
+ ],
+ "TI.09.03": [
+  "Divergência de dados ou cálculo de indicador",
+  "TI.09",
+  "01000",
+  11,
+  "Inconsistência no BI, diferença de valores ou regra já acordada."
+ ],
+ "TI.09.04": [
+  "Painel indisponível ou atualização com erro",
+  "TI.09",
+  "01000",
+  11,
+  "Falha de acesso funcional, dataset desatualizado ou refresh."
+ ],
+ "TI.09.05": [
+  "Extração e consulta de dados",
+  "TI.09",
+  "00100",
+  11,
+  "Arquivo, consulta ou extração autorizada de dados."
+ ],
+ "TI.09.06": [
+  "ETL, ELT, DW e pipelines de dados",
+  "TI.09",
+  "01111",
+  11,
+  "Carga, transformação, orquestração e data warehouse."
+ ],
+ "TI.09.07": [
+  "Modelo semântico, gateway e publicação",
+  "TI.09",
+  "01111",
+  11,
+  "Datasets, modelos, atualização, gateway e publicação técnica."
+ ],
+ "TI.09.08": [
+  "Qualidade, catálogo e governança de dados",
+  "TI.09",
+  "00111",
+  11,
+  "Definições de indicadores, linhagem, responsáveis e qualidade."
+ ],
+ "TI.10": [
+  "Integrações e Automações",
+  "TI",
+  "11111",
+  8,
+  "Comunicação entre aplicações e execução de fluxos automatizados."
+ ],
+ "TI.10.01": [
+  "Falha de integração entre sistemas",
+  "TI.10",
+  "01000",
+  8,
+  "Falha no trânsito de informações. Informar origem, destino e identificador do registro."
+ ],
+ "TI.10.02": [
+  "Nova integração ou alteração de integração",
+  "TI.10",
+  "00100",
+  8,
+  "Criação ou mudança de integração, layout, campos e regras."
+ ],
+ "TI.10.03": [
+  "EDI e troca de arquivos",
+  "TI.10",
+  "01100",
+  8,
+  "Envio/recepção de arquivos de integração, layouts e processamento EDI."
+ ],
+ "TI.10.04": [
+  "Automação e robôs",
+  "TI.10",
+  "01100",
+  8,
+  "Falha ou nova necessidade de automação de processo."
+ ],
+ "TI.10.05": [
+  "API, web service e webhook",
+  "TI.10",
+  "01111",
+  8,
+  "Falhas de API, contratos, payload, autenticação técnica ou alterações de endpoints."
+ ],
+ "TI.10.06": [
+  "Mensageria, filas e agendamento",
+  "TI.10",
+  "01111",
+  8,
+  "Fila, workers, entrega, agendamento e reprocessamento técnico (incl. n8n quando aplicável)."
+ ],
+ "TI.10.07": [
+  "Monitoramento, logs e reprocessamento de integração",
+  "TI.10",
+  "01111",
+  8,
+  "Análise de logs, reconciliação e reprocessamento controlado."
+ ],
+ "TI.11": [
+  "Segurança da Informação",
+  "TI",
+  "11111",
+  8,
+  "Registro de suspeitas, proteção, resposta e controles de segurança."
+ ],
+ "TI.11.01": [
+  "E-mail suspeito, phishing ou fraude",
+  "TI.11",
+  "01000",
+  8,
+  "Mensagem ou página suspeita; não interagir com links/anexos. Anexar evidências seguras."
+ ],
+ "TI.11.02": [
+  "Suspeita de vírus ou comprometimento",
+  "TI.11",
+  "01000",
+  8,
+  "Malware, antivírus alertando, conta ou dispositivo comprometido."
+ ],
+ "TI.11.03": [
+  "Perda, furto ou extravio de dispositivo",
+  "TI.11",
+  "01000",
+  8,
+  "Comunicar imediatamente; acionar procedimentos de proteção, bloqueio e recuperação."
+ ],
+ "TI.11.04": [
+  "Acesso indevido ou vazamento de dados",
+  "TI.11",
+  "01000",
+  8,
+  "Suspeita de exposição de informação, envio indevido ou acesso não autorizado. Restringir visibilidade."
+ ],
+ "TI.11.05": [
+  "Bloqueio ou liberação de site/aplicativo",
+  "TI.11",
+  "01100",
+  8,
+  "Necessidade de revisão de bloqueio de segurança com justificativa."
+ ],
+ "TI.11.06": [
+  "Firewall, regras e inspeção de tráfego",
+  "TI.11",
+  "01111",
+  8,
+  "Administração de firewall, política, segmentação e inspeção."
+ ],
+ "TI.11.07": [
+  "Antivírus, EDR e proteção de endpoint",
+  "TI.11",
+  "01111",
+  8,
+  "Políticas, alertas, console e remediação técnica; não incluir dados sensíveis no chamado."
+ ],
+ "TI.11.08": [
+  "Vulnerabilidades, auditoria e conformidade",
+  "TI.11",
+  "01111",
+  8,
+  "Tratamento de vulnerabilidades, controles e evidências de auditoria."
+ ],
+ "TI.11.09": [
+  "Resposta a incidentes de segurança",
+  "TI.11",
+  "01011",
+  8,
+  "Investigação e contenção restrita ao grupo autorizado."
+ ],
+ "TI.11.10": [
+  "Certificados, chaves e segredos",
+  "TI.11",
+  "01111",
+  8,
+  "Vencimento, renovação, rotação e guarda segura; não anexar chaves ou senhas."
+ ],
+ "TI.12": [
+  "Gestão de TI e Serviços",
+  "TI",
+  "00000",
+  8,
+  "Governança, demanda, ativos, mudanças e melhoria contínua."
+ ],
+ "TI.12.01": [
+  "Solicitações e planejamento",
+  "TI.12",
+  "00000",
+  8,
+  "Demandas que exigem avaliação e autorização de TI."
+ ],
+ "TI.12.01.01": [
+  "Aquisição, licenças ou contratação de tecnologia",
+  "TI.12.01",
+  "00100",
+  8,
+  "Solicitação de ativo, software ou contratação que exige avaliação e orçamento."
+ ],
+ "TI.12.01.02": [
+  "Projeto ou demanda de tecnologia",
+  "TI.12.01",
+  "00100",
+  8,
+  "Nova iniciativa, processo ou solução; informar objetivo e prazo."
+ ],
+ "TI.12.01.03": [
+  "Treinamento e orientação de uso",
+  "TI.12.01",
+  "00100",
+  8,
+  "Solicitação de capacitação, manual ou orientação não vinculada a um erro."
+ ],
+ "TI.12.02": [
+  "Operação e governança interna",
+  "TI.12",
+  "00000",
+  8,
+  "Processos de gestão, não publicados para colaboradores."
+ ],
+ "TI.12.02.01": [
+  "Inventário, ciclo de vida e gestão de ativos",
+  "TI.12.02",
+  "00111",
+  8,
+  "Conferência patrimonial, garantia, obsolescência e descarte."
+ ],
+ "TI.12.02.02": [
+  "Gestão de mudanças e implantação",
+  "TI.12.02",
+  "00101",
+  8,
+  "Planejamento, aprovação, risco, testes e rollback."
+ ],
+ "TI.12.02.03": [
+  "Gestão de problemas e causa raiz",
+  "TI.12.02",
+  "00010",
+  8,
+  "Investigação de incidentes recorrentes e prevenção de recorrência."
+ ],
+ "TI.12.02.04": [
+  "Gestão de contratos, fornecedores e licenças",
+  "TI.12.02",
+  "00101",
+  8,
+  "Renovação, SLA de fornecedor, licença e contratos."
+ ],
+ "TI.12.02.05": [
+  "Catálogo, base de conhecimento e melhoria de serviço",
+  "TI.12.02",
+  "00101",
+  8,
+  "Manutenção de catálogo, procedimentos, indicadores e lições aprendidas."
+ ],
+ "FC": [
+  "Facilites",
+  "",
+  "00000",
+  0,
+  ""
+ ],
+ "FC.01": [
+  "Estrutura Fisica",
+  "FC",
+  "11111",
+  12,
+  "Solicitações de reparo e manutenção das estruturas fisicas da Empresa"
+ ],
+ "MK": [
+  "Marketing",
+  "",
+  "00000",
+  0,
+  ""
+ ],
+ "MK.01": [
+  "Marketing",
+  "MK",
+  "11111",
+  15,
+  "Solicitações ao setor de marketing e publicidade"
+ ]
+}

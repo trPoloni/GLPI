@@ -61,7 +61,7 @@ final class NovoChamadoController extends AbstractController
             } else {
                 $input = ['name'=>$title,'content'=>$content,'type'=>$type,'itilcategories_id'=>$cat,
                     'entities_id'=>$entity,'status'=>Ticket::INCOMING,'_users_id_requester'=>$uid,
-                    '_skip_auto_assign'=>true];
+                    '_skip_auto_assign'=>false];
                 foreach (['_filename','_prefix_filename','_tag_filename'] as $key) {
                     if (!$post->has($key)) continue;
                     foreach ($post->all($key) as $i=>$file) {
@@ -115,7 +115,7 @@ final class NovoChamadoController extends AbstractController
                   <option value="<?= $key ?>" data-types="<?= ($row['is_incident']?Ticket::INCIDENT_TYPE:'').' '.($row['is_request']?Ticket::DEMAND_TYPE:'') ?>" <?= $cat===$key?'selected':'' ?>><?= $e($row['completename']) ?></option>
                   <?php endforeach ?>
                 </select>
-                <?php $fixed('Status','Novo'); $fixed('Requerente',getUserName($uid)); $fixed('Atribuído',''); ?>
+                <?php $fixed('Status','Novo'); $fixed('Requerente',getUserName($uid)); $fixed('Atribuído','Automático por categoria'); ?>
                 <button class="btn btn-primary" type="submit">Criar Chamado</button>
               </div></div>
             </div>

@@ -44,7 +44,7 @@ final class MeusRelatoriosController extends AbstractController
         echo '<main class="container py-3"><h1>Relatórios Poloni</h1><p>Chamados abertos no mês em que você é requerente.</p>
           <form class="d-print-none d-flex gap-2 flex-wrap mb-3"><label>Mês de abertura
           <input type="month" name="mes" required value="'.$e($month).'"></label>
-          <button class="btn btn-primary">Consultar</button><button type="button" class="btn" id="poloni-print">Imprimir / Salvar PDF</button></form>
+          <button class="btn btn-primary">Consultar</button></form>
           <p><strong>Total de chamados: '.count($rows).'</strong></p>';
         foreach ($counts as $status=>$total) echo '<span class="me-3">'.$e($status).' ('.$total.')</span>';
         echo '<div class="table-responsive"><table class="table"><thead><tr><th>Nº</th><th>Abertura</th><th>Chamado</th><th>Status</th></tr></thead><tbody>';
