@@ -7,6 +7,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class MeusRelatoriosController extends AbstractController
 {
+    #[\Glpi\Security\Attribute\SecurityStrategy(\Glpi\Http\Firewall::STRATEGY_HELPDESK_ACCESS)]
     #[Route('front/meus-relatorios', name: 'poloniitsm_meus_relatorios', methods: ['GET'])]
     public function index(Request $request): Response
     {

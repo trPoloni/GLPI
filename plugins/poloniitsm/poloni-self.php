@@ -10,7 +10,8 @@ function poloni_ss_menu(array $menu): array {
     $links = ['ticket'=>['title'=>'Chamados','page'=>'/front/ticket.php','icon'=>'ti ti-ticket',
         'links'=>$menu['tickets']['content']['ticket']['links'] ?? []]];
     if (Session::haveRight('ticket', CREATE)) {
-        $links['create']=['title'=>'+ Criar Chamado','page'=>$menu['create_ticket']['default'] ?? '/ServiceCatalog','icon'=>'ti ti-plus'];
+        $links['ticket']['links']['add']='/plugins/poloniitsm/front/novo-chamado';
+        $links['create']=['title'=>'+ Criar Chamado','page'=>'/plugins/poloniitsm/front/novo-chamado','icon'=>'ti ti-plus'];
     }
     $links['reports']=['title'=>'Relatórios Poloni','page'=>'/plugins/poloniitsm/front/meus-relatorios','icon'=>'ti ti-report'];
     return ['assistance'=>['title'=>'Assistência','icon'=>'ti ti-headset','default'=>'/front/ticket.php','content'=>$links]];
@@ -47,6 +48,6 @@ function poloni_ss_register(): void {
         if (poloni_ss_active()) return poloni_ss_menu($menu);
         return is_callable($previous) ? $previous($menu) : $menu;
     };
-    $PLUGIN_HOOKS['add_javascript']['poloniitsm'][]='js/poloni-self-v2.js';
+    $PLUGIN_HOOKS['add_javascript']['poloniitsm'][]='js/poloni-self-v3.js';
 }
 
