@@ -1,6 +1,6 @@
 const { test } = require('node:test');
 const assert = require('node:assert/strict');
-const script = require.resolve('../plugins/poloniitsm/public/js/poloni-self-v4.js');
+const script = require.resolve('../plugins/poloniitsm/public/js/poloni-self-v5.js');
 function run(pathname, search='', profile='Self-Service',custom=false) {
   const events=[], origin='https://glpi.example';
   const nav={querySelector:s=>s.includes('ticket.php')?{href:origin+'/front/ticket.php'}:s.includes('ServiceCatalog')?{href:origin+'/ServiceCatalog'}:custom,
