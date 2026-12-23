@@ -39,7 +39,7 @@ final class NovoChamadoController extends AbstractController
         if ($entity === null) return new Response('Confira a entidade vinculada ao seu perfil com a TI.',403);
         $types = Ticket::getTypes();
         $categories = [];
-        foreach ($DB->request(['SELECT'=>['id','completename','is_incident','is_request'],
+        foreach ($DB->request(['SELECT'=>['id','completename','users_id','is_incident','is_request'],
             'FROM'=>'glpi_itilcategories','WHERE'=>['is_helpdeskvisible'=>1,
             'OR'=>['is_incident'=>1,'is_request'=>1],
             getEntitiesRestrictCriteria('glpi_itilcategories','entities_id',$entity,true)],
@@ -79,6 +79,14 @@ final class NovoChamadoController extends AbstractController
                 $error = 'O GLPI não criou o chamado. Confira os campos e os anexos.';
             }
         }
+        $names = [];
+        $ids = array_values(array_unique(array_filter(array_column($categories,'users_id'))));
+        if ($ids) {
+            foreach ($DB->request(['FROM'=>'glpi_users','SELECT'=>['id','firstname','realname'],
+                'WHERE'=>['id'=>$ids,'is_active'=>1,'is_deleted'=>0]]) as $user) {
+                $names[(int)$user['id']] = trim($user['firstname'].' '.$user['realname']);
+            }
+        }
         $e = static fn($v)=>htmlspecialchars((string)$v,ENT_QUOTES|ENT_SUBSTITUTE,'UTF-8');
         ob_start();
         Html::helpHeader('Criar Chamado','assistance','create');
@@ -112,10 +120,14 @@ final class NovoChamadoController extends AbstractController
                 <select class="form-select mb-3" name="itilcategories_id" id="p-cat" required>
                   <option value="">Selecione a categoria</option>
                   <?php foreach ($categories as $key=>$row): ?>
-                  <option value="<?= $key ?>" data-types="<?= ($row['is_incident']?Ticket::INCIDENT_TYPE:'').' '.($row['is_request']?Ticket::DEMAND_TYPE:'') ?>" <?= $cat===$key?'selected':'' ?>><?= $e($row['completename']) ?></option>
+                  <option value="<?= $key ?>" data-tech="<?= $e($names[(int)$row['users_id']] ?? '') ?>" data-types="<?= ($row['is_incident']?Ticket::INCIDENT_TYPE:'').' '.($row['is_request']?Ticket::DEMAND_TYPE:'') ?>" <?= $cat===$key?'selected':'' ?>><?= $e($row['completename']) ?></option>
                   <?php endforeach ?>
                 </select>
-                <?php $fixed('Status','Novo'); $fixed('Requerente',getUserName($uid)); $fixed('Atribuído','Automático por categoria'); ?>
+                <?php $fixed('Status','Novo'); $fixed('Requerente',getUserName($uid)); ?>
+                <label class="form-label mb-3" for="p-tech">Atribuído
+                  <input id="p-tech" class="form-control mt-1" readonly placeholder="Selecione uma categoria"
+                    value="<?= $e($names[(int)($categories[$cat]['users_id'] ?? 0)] ?? '') ?>">
+                </label>
                 <button class="btn btn-primary" type="submit">Criar Chamado</button>
               </div></div>
             </div>

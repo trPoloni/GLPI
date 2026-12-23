@@ -6,13 +6,13 @@ cd "$dir"
 mkdir old
 tr -d '\r' | base64 -d | tar xzf -
 p=/var/www/glpi/plugins/poloniitsm
-files=(public/js/poloni-self-v6.js src/Controller/MeusRelatoriosController.php src/Controller/NovoChamadoController.php poloni-self.php)
+files=(public/js/poloni-self-v7.js src/Controller/MeusRelatoriosController.php src/Controller/NovoChamadoController.php poloni-self.php)
 for f in "${files[@]}"; do
   chmod 644 "$f"
   if [[ "$f" == *.php ]]; then docker exec -i glpi php -l < "$f"; fi
   if docker exec glpi test -f "$p/$f"; then docker cp "glpi:$p/$f" "old/$(basename "$f")"; fi
 done
-grep -Eq 'poloni-self-v[56].js' old/poloni-self.php
+grep -Eq 'poloni-self-v[67].js' old/poloni-self.php
 tmp=$(docker exec -u www-data glpi mktemp -d)
 trap 'docker exec -u www-data glpi rm -f "$tmp/catalogo.json" "$tmp/catalogo.php"; docker exec -u www-data glpi rmdir "$tmp"' EXIT
 for f in catalogo.php catalogo.json; do docker exec -i -u www-data glpi sh -c 'cat > "$1"' sh "$tmp/$f" < "$f"; done

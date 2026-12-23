@@ -49,6 +49,6 @@ function poloni_ss_register(): void {
         return is_callable($previous) ? $previous($menu) : $menu;
     };
     $PLUGIN_HOOKS['add_css']['poloniitsm'][]='css/poloni-welcome-v5.css';
-    $PLUGIN_HOOKS['add_javascript']['poloniitsm'][]='js/poloni-self-v6.js';
+    $PLUGIN_HOOKS['add_javascript']['poloniitsm'][]='js/poloni-self-v7.js';
 }
 

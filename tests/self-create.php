@@ -43,7 +43,8 @@ namespace {
     $DB=new class {
         function request($q){
             if($q['FROM']==='glpi_profiles_users') return [['entities_id'=>6]];
-            return [['id'=>9,'completename'=>'Rede','is_incident'=>1,'is_request'=>0]];
+            if($q['FROM']==='glpi_users') return [['id'=>17,'firstname'=>'Ana','realname'=>'Silva']];
+            return [['id'=>9,'users_id'=>17,'completename'=>'Rede','is_incident'=>1,'is_request'=>0]];
         }
     };
     $_SESSION=['glpiactiveprofile'=>['name'=>'Self-Service','id'=>1],'glpiactive_entity'=>6,'glpiactiveentities'=>[6]];
@@ -53,6 +54,7 @@ namespace {
     foreach ([[],['itilcategories_id'=>88],['itilcategories_id'=>9,'type'=>2]] as $extra) {
         $r=$send($base+$extra);
         assert(str_contains($r->body,'categoria válida'));
+        assert(str_contains($r->body,'data-tech="Ana Silva"'));
         assert(Ticket::$saved===null);
     }
     $ok=$base+['itilcategories_id'=>9];

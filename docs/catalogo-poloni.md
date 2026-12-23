@@ -23,3 +23,7 @@ Os sete possuem Technician recursivo na raiz. Mondini mantém o vínculo Self-Se
 ## Operação
 
 A rotina ops/publicar-catalogo.sh recebe pela entrada padrão um tar.gz em Base64 com catalogo.php e catalogo.json de ops e os caminhos relativos ao plugin indicados em files. Executar somente na instância Poloni após revisar IDs e mudanças posteriores. O diretório privado poloni-catalogo-* no servidor guarda antes.json, depois.json e old. Nunca versionar esses backups. O lote usa transação, valida as rotas pelo método nativo sem gerar chamados e limpa o cache. Em falha após o commit, comparar os dois JSON com o estado atual antes de restaurar os campos afetados. Preservar categorias referenciadas por novos chamados e restaurar arquivos anteriores de old se necessário. Verificar HERANCA_OK e HTTP 200.
+
+## Prévia no formulário
+
+O campo Atribuído exibe o técnico ativo cadastrado na categoria. Selecione outra categoria para atualizar a prévia. Sem responsável ativo, aparece “A definir”. O campo é somente leitura e o servidor determina a atribuição ao criar o chamado.
